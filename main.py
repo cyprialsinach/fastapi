@@ -2,10 +2,21 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-@app.get("/")
+@app.get("/blog")
 def index():
-    return {"message": "Hello, World!"}
+    return {"data": "blog list"}
 
-@app.get("/about")
-def about():
-    return {"message": "This is the about page."}
+@app.get("/blog/unpublished")
+def unpublished():
+    # fetch unpublished blogs
+    return {"data": "unpublished blogs"}
+
+@app.get("/blog/{id}")
+def show(id: int):
+    # fetch blog by id
+    return {"data": id}
+
+@app.get("/blog/{id}/comments")
+def comments(id):
+    # fetch comments for a blog by id
+    return {"data": f"comments for blog {id}"}
